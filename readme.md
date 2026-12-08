@@ -4,7 +4,7 @@
 
 ### Author: Stephen Pitts <spitts@jesuits.org>
 
-### Date: Last updated on 5 June 2024
+### Date: Last updated on 8 December 2026
 
 This archive contains the replication materials for "Unpacking Side-Selling: Experimental Evidence from Rural Mexico." Below I describe the two data files and the R code that generates the figures and tables in the paper from this data.
 
@@ -52,6 +52,29 @@ The file `data/master_reduced.dta` contains 16080 (268 participants over 60 roun
 | Game      | Framing of Certain-Price Buyer (1 = certain price; 2 = certain price and microcredit; 3 = cooperative with certain price, microcredit, and technical assistance) |
 |           | **Outcome of Interest**                                      |
 | Share     | Allocation to certain price buyer (fraction from 0 to 1)     |
+
+## Data File 3: Round Payoffs (added December 2026)
+
+The file `data/round_payoffs_reduced.dta` records what each round paid. It has the same 16,080 participant-round observations as `data/master_reduced.dta` and merges one-to-one with it on `clave` and `ronda`. No figure or table in the paper uses it, and adding it changes no result. We added it at the request of a researcher fitting learning models. The first two files record the price scenario (`escenario`) but not the price the participant actually received.
+
+|         |                                                              |
+| ------- | ------------------------------------------------------------ |
+| clave   | Participant id                                               |
+| ronda   | Round (1 to 60)                                              |
+| game    | Framing of certain-price buyer (as in Data File 2)           |
+| venta1  | Quintals sold to the certain-price buyer                     |
+| venta2  | Quintals sold to the uncertain-price buyer (`venta1 + venta2 = cosecha`) |
+| precio2 | Realized price of the uncertain-price buyer (MXN per kg)     |
+| profit1 | Earnings from the certain-price buyer (MXN) = `venta1` × 3,000 |
+| profit2 | Earnings from the uncertain-price buyer (MXN) = `venta2` × 60 × `precio2` |
+| profit  | Round earnings (MXN) = `profit1 + profit2`                   |
+
+Notes:
+
+- The certain-price buyer pays MXN 50 per kg, which is MXN 3,000 per 60-kg quintal.
+- Each participant drew their own uncertain price every round. The price was recorded whether or not they sold to that buyer, so the payoff they gave up can be computed in rounds where `venta2 = 0`.
+- `precio2` takes the values 35 to 55 under `escenario` 1, 40 to 60 under 2, and 45 to 65 under 3. The design distributions are in Figure 6.
+- `precio2` and the profit variables are missing in 63 rounds (participants 104, 108, 112 and 126), all with `venta2 = 0`. The tablet did not record the price in these rounds.
 
 ## **Code**
 
